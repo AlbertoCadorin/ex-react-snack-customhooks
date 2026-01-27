@@ -1,16 +1,12 @@
 import { useState, useEffect } from "react";
 
-
 export default function useDate() {
-    const [date, setDate] = useState(new Date());
-
+    const [date, setdate] = useState(new Date())
     useEffect(() => {
         const interval = setInterval(() => {
-            setDate(new Date());
+            setdate(new Date())
         }, 1000);
-
-        return () => clearInterval(interval);
-    }, []);
-
-    return date;
+        return () => clearInterval(interval)
+    }, [])
+    return date
 }

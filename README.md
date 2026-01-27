@@ -1,12 +1,37 @@
-# React + Vite
+# React Custom Hooks Exercise
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Questo progetto è un esercizio pratico per imparare a creare e utilizzare custom hooks in React. Dimostra l'implementazione di diversi hook personalizzati per funzionalità comuni.
 
-Currently, two official plugins are available:
+## Custom Hooks Implementati
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### `useDate`
+Un hook che restituisce la data e l'ora corrente, aggiornandosi automaticamente ogni secondo.
 
-## Expanding the ESLint configuration
+**Utilizzo:**
+```jsx
+const currentDate = useDate();
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### `useSwitch`
+Un hook che fornisce funzionalità di toggle/switch, restituendo lo stato corrente e una funzione per cambiarlo.
+
+**Utilizzo:**
+```jsx
+const [isOn, toggle] = useSwitch();
+```
+
+### `useCustomPointer`
+Un hook che crea un puntatore personalizzato che segue il movimento del mouse, rendendo un componente alle coordinate del cursore.
+
+**Utilizzo:**
+```jsx
+const customPointer = useCustomPointer(<div>👆</div>);
+```
+
+
+## Tecnologie utilizzate
+
+- **React** 19.1.1 - Libreria per la creazione di interfacce utente
+- **Vite** 7.1.2 - Build tool e dev server
+- **ESLint** - Linting del codice
+

@@ -1,30 +1,25 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 
-export default function useCustomPointer(component) {
-    const [position, setPosition] = useState({ x: 0, y: 0 });
-
+export default function useCustomPointer(componet) {
+    const [position, setPosition] = useState({ x: 0, y: 0 })
     useEffect(() => {
-        const handleMouseMove = (event) => {
-            setPosition({ x: event.clientX, y: event.clientY });
+        const handleMuoseMove = (e) => {
+            setPosition({ x: e.clientX, y: e.clientY })
         }
-        document.addEventListener("mousemove", handleMouseMove);
-
+        document.addEventListener("mousemove", handleMuoseMove)
         return () => {
-            document.removeEventListener("mousemove", handleMouseMove);
+            document.removeEventListener("mousemove", handleMuoseMove)
         }
-    }, []);
+    }, [])
 
     return (
-        <div
-            style={{
-                position: "fixed",
-                left: position.x,
-                top: position.y,
-                transform: "translate(-50%, -50%)",
-                cursor: "none",
-            }}
-        >
-            {component}
-        </div>
-    );
+        <div style={{
+            position: "absolute",
+            top: position.y,
+            left: position.x,
+            transform: "translate(-50%, -50%)",
+            pointerEvents: "none",
+            fontSize: "2rem"
+        }}> {componet} </div>
+    )
 }

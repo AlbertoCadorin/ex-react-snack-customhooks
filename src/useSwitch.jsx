@@ -1,8 +1,7 @@
 import { useState } from "react";
 
-export default function useSwitch(initialValue = false) {
-    const [isOn, setIsOn] = useState(initialValue);
-    const toggle = () => setIsOn((prev) => !prev);
-
-    return [isOn, toggle];
+export default function useSwitch() {
+    const [isOn, toogle] = useState(false)
+    const isToggle = () => toogle(!isOn)
+    return [isOn, isToggle]
 }
